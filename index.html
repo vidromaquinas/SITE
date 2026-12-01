@@ -1551,8 +1551,8 @@ const produtos = [
 const NUMERO_WHATSAPP = "5585999485178";
 
 // ============ SUPABASE (mesmo projeto do estoque/compras) ============
-const SUPABASE_URL = 'https://wwugmqvizqjnxtyvfupd.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_CYq3ctKClG4NgjPUeDXDmQ_ww91ZfMD';
+const SUPABASE_URL = 'https://evgeznfgirkvpprwzjft.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_UamAo4pc-SKez0K5Rhz0jw_yYPwsjrd';
 const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 // ============ MERCADO PAGO (cartão) ============
@@ -1693,7 +1693,11 @@ function esconderErroLogin(){
   document.getElementById('login-erro').style.display = 'none';
 }
 function traduzErroAuth(error){
+  console.error('Erro de autenticação (Supabase):', error);
   const msg = (error && error.message) || '';
+  if(msg.toLowerCase().includes('rate limit') || (error && error.code === 'over_email_send_rate_limit')) return 'Muitos cadastros em pouco tempo. Aguarde alguns minutos e tente de novo, ou peça seu pedido pelo WhatsApp.';
+  if(msg.includes('Email not confirmed')) return 'Confirme seu e-mail (verifique a caixa de entrada e o spam) antes de entrar.';
+  if(msg.includes('Failed to fetch') || msg.includes('NetworkError')) return 'Sem conexão com o servidor. Verifique sua internet e tente novamente.';
   if(msg.includes('Invalid login credentials')) return 'E-mail ou senha incorretos.';
   if(msg.includes('already registered') || msg.includes('already exists')) return 'Este e-mail já tem conta. Tente entrar.';
   if(msg.includes('Password should be')) return 'A senha precisa ter pelo menos 6 caracteres.';
@@ -2158,7 +2162,8 @@ async function finalizarPedido(){
   if(btn){ btn.disabled = false; btn.textContent = textoOriginal; }
 
   if(error){
-    mostrarToast('Não foi possível registrar o pedido agora. Tente novamente.');
+    console.error('Erro ao registrar pedido (Supabase):', error);
+    mostrarToast('Não foi possível registrar o pedido agora. Tente novamente ou fale conosco pelo WhatsApp.');
     return;
   }
 
@@ -2322,6 +2327,7 @@ async function salvarNewsletter(e){
   const jaFechouNaSessao = sessionStorage.getItem('vidromaquinas_newsletter_fechado');
   if(jaCadastrou || jaFechouNaSessao) return;
   setTimeout(() => {
+    if(document.querySelector('#modal-cliente.aberto, #modal-pagamento.aberto')) return;
     document.getElementById('overlay-newsletter').classList.add('visivel');
   }, 2500);
 })();

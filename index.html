@@ -2337,7 +2337,7 @@ async function salvarNewsletter(e){
   const jaFechouNaSessao = sessionStorage.getItem('vidromaquinas_newsletter_fechado');
   if(jaCadastrou || jaFechouNaSessao) return;
   setTimeout(() => {
-    if(document.querySelector('#modal-cliente.aberto, #modal-pagamento.aberto')) return;
+    if(document.querySelector('#modal-cliente.aberto, #modal-pagamento.aberto, #drawer-carrinho.aberto')) return;
     document.getElementById('overlay-newsletter').classList.add('visivel');
   }, 2500);
 })();

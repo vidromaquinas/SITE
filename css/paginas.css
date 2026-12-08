@@ -1,0 +1,17 @@
+
+.btn-add{display:flex;align-items:center;justify-content:center;text-align:center}
+.pag-hero{background:var(--preto);color:#fff;padding:40px 20px 44px}.pag-hero-inner{max-width:1200px;margin:0 auto}
+.pag-crumbs{font-size:.78rem;color:var(--amarelo);font-weight:700;letter-spacing:.08em;margin-bottom:10px}.pag-crumbs a:hover{text-decoration:underline}
+.pag-h1{font-family:var(--fonte-display);font-weight:400;font-size:3.2rem;line-height:1.05;max-width:900px}
+.pag-lead{font-size:1.05rem;max-width:760px;color:#e6e6e0;margin:14px 0 22px}
+.pag-btn{display:inline-block;background:var(--amarelo);color:var(--preto);font-weight:700;padding:14px 24px;border-radius:4px;margin:0 10px 10px 0}
+.pag-btn.o{background:transparent;color:#fff;border:2px solid #fff;padding:12px 22px}
+.pag-sec{max-width:1200px;margin:0 auto;padding:36px 20px}
+.pag-h2{font-family:var(--fonte-display);font-weight:400;font-size:2rem;margin:0 0 14px}
+.pag-marcas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.pag-marca{background:#fff;border:2px solid var(--preto);border-radius:6px;padding:20px;display:block}.pag-marca:hover{background:var(--amarelo)}
+.pag-marca b{display:block;font-size:1.2rem}.pag-marca span{font-size:.85rem;color:#444}
+.pag-grupo{margin:26px 0 12px}
+.pag-faq details{border-bottom:1px solid #d6d4cc;padding:14px 0}.pag-faq summary{font-weight:700;cursor:pointer}.pag-faq p{margin-top:8px;color:#333}
+.pag-links a{text-decoration:underline;margin-right:14px}
+@media(max-width:640px){.pag-h1{font-size:2.3rem}}

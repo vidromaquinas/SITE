@@ -520,8 +520,6 @@
   }
   .cartao-pix{font-size:0.76rem; font-weight:700; color:var(--verde-ok); margin-top:2px;}
   .cartao-parcelas{font-size:0.74rem; color:var(--chumbo-claro); margin-bottom:12px;}
-  .cartao-prazo{font-size:0.76rem; color:var(--chumbo); margin:-4px 0 6px;}
-  .cartao-prazo strong{color:var(--preto);}
   .link-entrega{display:inline-block; font-size:0.76rem; font-weight:700; color:var(--preto); text-decoration:underline; text-decoration-color:var(--amarelo); text-decoration-thickness:2px; text-underline-offset:3px; margin-bottom:12px;}
   .link-entrega:hover{color:#8a6d00;}
   .cartao-rodape{display:flex; flex-direction:column; gap:8px;}
@@ -1999,7 +1997,6 @@ function renderProdutos(){
         <div class="cartao-titulo">${p.titulo}</div>
         <div class="cartao-compat">Compatível: ${p.compat}</div>
         ${blocoPrecos}
-        <div class="cartao-prazo">Prazo de disponibilidade: <strong>7 dias</strong></div>
         <a class="link-entrega" href="${linkEntregaProduto(p)}" target="_blank" rel="noopener">Consultar disponibilidade de entrega</a>
         <div class="cartao-rodape">
           <button class="btn-add" id="btn-add-${p.id}" onclick="adicionarCarrinho(${p.id})">Comprar</button>
